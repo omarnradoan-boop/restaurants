@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دليل المطاعم</title>
+<meta name="description" content="دليل أرقام تليفونات المطاعم: فطار، سناكس، مشاوي، كريب وشاورما، أسماك، كشري، فراخ، حلويات، برجر، وبيتزا">
+<meta name="theme-color" content="#b5472e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background: #f5f1ea;
+    color: #2b2b2b;
+    min-height: 100vh;
+  }
+  header {
+    background: #b5472e;
+    color: #fff;
+    padding: 20px 16px 16px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .head-text { flex: 1; text-align: center; }
+  header h1 { margin: 0; font-size: 22px; }
+  header p { margin: 6px 0 0; font-size: 13px; opacity: .85; }
+  .gear {
+    background: rgba(255,255,255,.15);
+    border: 0;
+    color: #fff;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .gear:active { background: rgba(255,255,255,.3); }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 16px; }
+  .search {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 17px;
+    border: 1px solid #d9d0c2;
+    border-radius: 12px;
+    background: #fff;
+    outline: none;
+  }
+  .search:focus { border-color: #b5472e; box-shadow: 0 0 0 3px rgba(181,71,46,.15); }
+  .install {
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px;
+    background: #2e7d4f;
+    color: #fff;
+    border: 0;
+    border-radius: 12px;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .chip {
+    padding: 8px 14px;
+    border: 1px solid #d9d0c2;
+    background: #fff;
+    border-radius: 999px;
+    font-size: 14px;
+    cursor: pointer;
+    color: #555;
+  }
+  .chip.active { background: #b5472e; border-color: #b5472e; color: #fff; }
+  .count { font-size: 13px; color: #7a6f63; margin: 12px 4px 8px; }
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.06);
+    overflow: hidden;
+  }
+  .row {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    background: none;
+    border: 0;
+    font-size: 17px;
+    color: inherit;
+    cursor: pointer;
+    text-align: start;
+  }
+  .row:active { background: #faf7f2; }
+  .type-tag {
+    font-size: 12px;
+    color: #7a6f63;
+    background: #f5f1ea;
+    padding: 3px 8px;
+    border-radius: 8px;
+    margin-inline-start: 8px;
+  }
+  .arrow { color: #b5472e; font-size: 14px; transition: transform .2s; }
+  .card.open .arrow { transform: rotate(180deg); }
+  .detail {
+    display: none;
+    padding: 0 16px 16px;
+    border-top: 1px solid #f0ebe3;
+  }
+  .card.open .detail { display: block; }
+  .phone-box { margin-top: 12px; }
+  .number {
+    display: block;
+    font-size: 20px;
+    font-weight: 600;
+    direction: ltr;
+    text-align: start;
+    letter-spacing: 1px;
+  }
+  .btns { display: flex; gap: 8px; margin-top: 8px; }
+  .copy {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #d9d0c2;
+    background: #fff;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+    color: #555;
+  }
+  .empty { text-align: center; color: #7a6f63; padding: 30px 0; display: none; }
+
+  /* ===== نافذة الإعدادات ===== */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 20;
+  }
+  .sheet {
+    background: #fff;
+    border-radius: 16px;
+    width: min(92vw, 360px);
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.2);
+  }
+  .sheet-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .sheet-head h2 { margin: 0; font-size: 19px; }
+  .close {
+    background: none;
+    border: 0;
+    font-size: 22px;
+    color: #7a6f63;
+    cursor: pointer;
+    padding: 0 4px;
+  }
+  .setting-label { font-size: 14px; color: #7a6f63; margin-bottom: 8px; }
+  .lang-opts { display: flex; gap: 8px; }
+  .lang-opt {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #d9d0c2;
+    background: #fff;
+    border-radius: 10px;
+    font-size: 15px;
+    cursor: pointer;
+    color: #555;
+  }
+  .lang-opt.active { background: #b5472e; border-color: #b5472e; color: #fff; }
+
+  /* ===== الدرج الجانبي للإعدادات ===== */
+  .overlay { justify-content: flex-start; align-items: stretch; padding: 0; }
+  .sheet { width: min(80vw, 300px); height: 100%; border-radius: 0; overflow-y: auto; }
+  .menu-item {
+    width: 100%;
+    padding: 14px 12px;
+    background: #f5f1ea;
+    border: 1px solid #d9d0c2;
+    border-radius: 10px;
+    font-size: 16px;
+    color: #2b2b2b;
+    cursor: pointer;
+    text-align: start;
+  }
+  .menu-item:active { background: #ece5d8; }
+  .lang-panel { margin-top: 14px; padding-top: 14px; border-top: 1px solid #f0ebe3; }
+</style>
+</head>
+<body>
+<header>
+  <button id="gear" class="gear" aria-label="Settings">⚙️</button>
+  <div class="head-text">
+    <h1 data-i18n="title"></h1>
+    <p data-i18n="subtitle"></p>
+  </div>
+  <span style="width:40px"></span>
+</header>
+
+<div class="wrap">
+  <input id="q" class="search" type="search" data-i18n-ph="searchPh" autocomplete="off">
+  <button id="install" class="install" data-i18n="install" hidden></button>
+  <div class="filters" id="filters"></div>
+  <div class="count" id="count"></div>
+  <div id="list"></div>
+  <div class="empty" id="empty" data-i18n="empty"></div>
+</div>
+
+<div id="settings" class="overlay" dir="rtl" hidden>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-head">
+      <h2 data-i18n="settings"></h2>
+      <button id="closeSettings" class="close" aria-label="Close">✕</button>
+    </div>
+    <button id="openLang" class="menu-item" data-i18n="changeLang"></button>
+    <div id="langPanel" class="lang-panel" hidden>
+      <div class="setting-label" data-i18n="language"></div>
+      <div class="lang-opts">
+        <button class="lang-opt" data-lang="ar">العربية</button>
+        <button class="lang-opt" data-lang="en">English</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ===== الترجمات =====
+  const STRINGS = {
+    ar: {
+      title: "دليل المطاعم",
+      subtitle: "اكتب اسم المطعم أو اختار النوع، واضغط عليه عشان تشوف الرقم",
+      searchPh: "ابحث باسم المطعم...",
+      install: "📲 تثبيت التطبيق على الموبايل",
+      all: "الكل",
+      count: n => n + " مطعم",
+      empty: "مفيش مطعم بالاسم ده",
+      copy: "نسخ الرقم",
+      copied: "تم النسخ ✓",
+      settings: "الإعدادات",
+      language: "اللغة",
+      changeLang: "تغيير اللغة"
+    },
+    en: {
+      title: "Restaurant Directory",
+      subtitle: "Search by name or pick a category, then tap a restaurant to see its number",
+      searchPh: "Search by restaurant name...",
+      install: "📲 Install app on your phone",
+      all: "All",
+      count: n => n + (n === 1 ? " restaurant" : " restaurants"),
+      empty: "No restaurant found with this name",
+      copy: "Copy number",
+      copied: "Copied ✓",
+      settings: "Settings",
+      language: "Language",
+      changeLang: "Change language"
+    }
+  };
+
+  // أسماء الأنواع بالإنجليزي (المفتاح هو الاسم العربي المستخدم في البيانات)
+  const TYPE_EN = {
+    "فطار": "Breakfast",
+    "سناكس": "Snacks",
+    "مشاوي": "Grills",
+    "كريب وشاورما": "Crepes & Shawarma",
+    "أسماك": "Seafood",
+    "كشري وطواجن": "Koshary & Tajine",
+    "فراخ": "Chicken",
+    "حلويات": "Desserts",
+    "برجر": "Burgers",
+    "بيتزا": "Pizza"
+  };
+
+  // كل مطعم: الاسم، النوع، وأرقامه (ممكن أكتر من رقم)
+  // لإضافة نوع أكل جديد، اكتب نوعه في خانة type لأي مطعم
+  // ولو عايز ترجمة لنوع جديد، ضيفه في TYPE_EN
+  const restaurants = [
+    { name: "وافل ودونت", type: "سناكس", phones: ["01025515255"] },
+    { name: "عصائر جدوعلي", type: "سناكس", phones: ["01018436080"] },
+    { name: "بلبن", type: "سناكس", phones: ["01277784253"] },
+    { name: "وكالة فروت سلاط", type: "سناكس", phones: ["01212782800"] },
+
+    { name: "مطعم زين", type: "فطار", phones: ["01006296443"] },
+    { name: "مطعم ولاد العم", type: "فطار", phones: ["01114102477"] },
+    { name: "إسكتو", type: "فطار", phones: ["01000727579"] },
+    { name: "مطعم البرنس", type: "فطار", phones: ["01206860148"] },
+    { name: "مطعم عيش وملح", type: "فطار", phones: ["01009737834"] },
+    { name: "أولاد جنيدي", type: "فطار", phones: ["01111339854", "01068148344", "01113095361", "01091684278", "01070870684"] },
+
+    { name: "مشويات الشريف", type: "مشاوي", phones: ["01140313515", "01281818557", "0822210777"] },
+    { name: "مطعم بكار", type: "مشاوي", phones: ["01000955433"] },
+    { name: "مطعم أوزي (Ozy)", type: "مشاوي", phones: ["01155010888", "01004848099"] },
+    { name: "الواحة الريفية", type: "مشاوي", phones: ["01000607784"] },
+    { name: "الكريم للمشويات", type: "مشاوي", phones: ["01224442539"] },
+    { name: "مطعم سلطان الشام", type: "مشاوي", phones: ["01070203796"] },
+    { name: "Lamera (لاميرا)", type: "مشاوي", phones: ["01010003323"] },
+    { name: "المعز", type: "مشاوي", phones: ["01154468133"] },
+    { name: "سيدي عبد الرحمن", type: "مشاوي", phones: ["01007171842", "01210656615"] },
+    { name: "السلطان (قرية السلطان)", type: "مشاوي", phones: ["01224663770"] },
+    { name: "مطعم 23 يوليو (علي كبر)", type: "مشاوي", phones: ["01010010290"] },
+    { name: "كبابجي الباشا (ElBasha Kebab)", type: "مشاوي", phones: ["01092828037"] },
+    { name: "كبابجي أبو ميهوب", type: "مشاوي", phones: ["01018882560"] },
+    { name: "مطعم أولاد المعلم مديح", type: "مشاوي", phones: ["01114907910"] },
+    { name: "مطعم درة المندي (Dora ElMandi)", type: "مشاوي", phones: ["01062502426"] },
+    { name: "مشويات واحة البكري", type: "مشاوي", phones: ["01000095073"] },
+
+    { name: "مطعم العز السوري", type: "كريب وشاورما", phones: ["01095079525", "01205082343"] },
+    { name: "كريب أفندينا", type: "كريب وشاورما", phones: ["01223470078"] },
+    { name: "علي بابا", type: "كريب وشاورما", phones: ["01111602506"] },
+    { name: "كازاميزا", type: "كريب وشاورما", phones: ["01006781356", "0822160160"] },
+    { name: "كريب بندقة (Bondoka Crepe)", type: "كريب وشاورما", phones: ["01005339074"] },
+    { name: "هوى الشام (Hawa El Sham)", type: "كريب وشاورما", phones: ["01068504491"] },
+    { name: "كريب فاير (FIRE CREPE)", type: "كريب وشاورما", phones: ["01277172121"] },
+
+    { name: "مطعم كافيار", type: "أسماك", phones: ["17247", "01144212428", "01063040709", "01002479026"] },
+    { name: "أبو حل", type: "أسماك", phones: ["01000095061", "0829203111"] },
+    { name: "أسماك عروس البحر", type: "أسماك", phones: ["01122464032"] },
+    { name: "أسماك الحاج درويش المناشي", type: "أسماك", phones: ["01004488010", "01007609595"] },
+    { name: "Squid - الحبار", type: "أسماك", phones: ["01027287640"] },
+    { name: "مطعم استاكوزا بني سويف", type: "أسماك", phones: ["01272127376"] },
+    { name: "مطعم أسماك عمو سنجاري", type: "أسماك", phones: ["01557598207"] },
+    { name: "مطعم أسماك ابن حميدو", type: "أسماك", phones: ["01024800336"] },
+    { name: "جمبري أبوحيد", type: "أسماك", phones: ["01227896705"] },
+
+    { name: "البكري", type: "كشري وطواجن", phones: ["15785", "01223656960"] },
+    { name: "كشري المنشاوي", type: "كشري وطواجن", phones: ["19865"] },
+    { name: "كشري أبو علي", type: "كشري وطواجن", phones: ["01273797749"] },
+    { name: "كشري التحرير", type: "كشري وطواجن", phones: ["01006654334"] },
+    { name: "كشري بابا عبده", type: "كشري وطواجن", phones: ["01002712280"] },
+
+    { name: "بابجي تشيكن", type: "فراخ", phones: ["01060909311", "01010808223", "01203021114"] },
+    { name: "زينجر", type: "فراخ", phones: ["01005464097"] },
+    { name: "بروست الزاوي بني سويف", type: "فراخ", phones: ["01000100371", "0822140060"] },
+    { name: "Fried restaurant", type: "فراخ", phones: ["01229051444"] },
+
+    { name: "حلواني ديسباسيتو", type: "حلويات", phones: ["01222190350", "01000206914", "01114678882"] },
+    { name: "حلواني شيراتون", type: "حلويات", phones: ["01113759966"] },
+    { name: "حلويات لاميرا", type: "حلويات", phones: ["01010003312", "01273636265"] },
+    { name: "حلويات اللبناني", type: "حلويات", phones: ["01033320614"] },
+    { name: "Buno", type: "حلويات", phones: ["01008329611"] },
+    { name: "كريب وفريب", type: "حلويات", phones: ["01111767772"] },
+    { name: "طيبة للحلويات", type: "حلويات", phones: ["01065099800"] },
+    { name: "Puffy & Fluffy (بافي أند فلافي)", type: "حلويات", phones: ["01027722007"] },
+    { name: "حلواني فيلوباتير", type: "حلويات", phones: ["01070207259", "0822349038"] },
+    { name: "Monginis - مونجيني", type: "حلويات", phones: ["0225788887"] },
+    { name: "أبو الدهب للحلويات", type: "حلويات", phones: ["01000301133"] },
+
+    { name: "MALEEK", type: "برجر", phones: ["01276767284"] },
+    { name: "Smash planet", type: "برجر", phones: ["01144520040"] },
+    { name: "Bites بايتس", type: "برجر", phones: ["01090668096"] },
+    { name: "اون بابلك (on public)", type: "برجر", phones: ["01110028824", "01055377205", "01111677760"] },
+    { name: "مطعم باربيكيو (BBQ)", type: "برجر", phones: ["01099666139"] },
+    { name: "Garage Lounge", type: "برجر", phones: ["01007003133"] },
+    { name: "Temo fries", type: "برجر", phones: ["01150019897"] },
+    { name: "Spyko", type: "برجر", phones: ["01109054548"] },
+    { name: "Branches Oriental", type: "برجر", phones: ["01010003318"] },
+    { name: "كوكس (Cooks)", type: "برجر", phones: ["01550162003"] },
+    { name: "بلان بي (PLAN/B)", type: "برجر", phones: ["01065936681"] },
+    { name: "Brisket بريسكت", type: "برجر", phones: ["01154114216"] },
+    { name: "Slash&Smash", type: "برجر", phones: ["01080688131"] },
+
+    { name: "Pizza Bike restaurant", type: "بيتزا", phones: ["01095377770"] },
+    { name: "PortoRosso", type: "بيتزا", phones: ["01095375270"] },
+    { name: "A-CLASS Resturant&cafe", type: "بيتزا", phones: ["01129909922"] },
+    { name: "مطعم عمو فطاطري شرق النيل", type: "بيتزا", phones: ["01006486079"] },
+    { name: "بيتزا مايوركا", type: "بيتزا", phones: ["01229480481"] },
+    { name: "بيتزا رابية", type: "بيتزا", phones: ["0822332127"] },
+    { name: "الحلواني (Al Hlawani)", type: "بيتزا", phones: ["0822342828"] }
+  ];
+
+  const list = document.getElementById("list");
+  const q = document.getElementById("q");
+  const count = document.getElementById("count");
+  const empty = document.getElementById("empty");
+  const filters = document.getElementById("filters");
+  const settings = document.getElementById("settings");
+
+  // أسماء إنجليزية غير رسمية (ترجمة/نطق تقريبي) للمطاعم اللي اسمها عربي
+  // المطاعم اللي اسمها إنجليزي أصلاً مش محتاجة هنا
+  const NAME_EN = {
+    "وافل ودونت": "Waffle & Donut",
+    "عصائر جدوعلي": "Gadoaly Juices",
+    "بلبن": "Belban",
+    "وكالة فروت سلاط": "Fruit Salad Agency",
+    "مطعم زين": "Zain Restaurant",
+    "مطعم ولاد العم": "Walad El Am Restaurant",
+    "إسكتو": "Escato",
+    "مطعم البرنس": "Al Prince Restaurant",
+    "مطعم عيش وملح": "Eish w Melh Restaurant",
+    "أولاد جنيدي": "Walad Genidy",
+    "مشويات الشريف": "Al Sherif Grill",
+    "مطعم بكار": "Bakar Restaurant",
+    "مطعم أوزي (Ozy)": "Ozy Restaurant",
+    "الواحة الريفية": "Al Waha Al Rifeya",
+    "الكريم للمشويات": "Al Kareem Grills",
+    "مطعم سلطان الشام": "Sultan El Sham Restaurant",
+    "المعز": "Al Moaz",
+    "سيدي عبد الرحمن": "Sidi Abdel Rahman",
+    "السلطان (قرية السلطان)": "Al Sultan Village",
+    "مطعم 23 يوليو (علي كبر)": "23 July Restaurant",
+    "كبابجي أبو ميهوب": "Abu Mehoub Kebab",
+    "مطعم أولاد المعلم مديح": "Walad El Moalem Madih",
+    "مشويات واحة البكري": "Al Bakry Oasis Grill",
+    "مطعم العز السوري": "Al Ezz Syrian Restaurant",
+    "كريب أفندينا": "Effendina Crepes",
+    "علي بابا": "Ali Baba",
+    "كازاميزا": "Kazamiza",
+    "مطعم كافيار": "Caviar Restaurant",
+    "أبو حل": "Abu Hal Seafood",
+    "أسماك عروس البحر": "Arous El Bahr Seafood",
+    "أسماك الحاج درويش المناشي": "Al Hag Darwish Al Manashy Seafood",
+    "مطعم استاكوزا بني سويف": "Stakoza Beni Suef",
+    "مطعم أسماك عمو سنجاري": "Amo Sangary Seafood",
+    "مطعم أسماك ابن حميدو": "Ibn Hamido Seafood",
+    "جمبري أبوحيد": "Abu Hayed Shrimp",
+    "البكري": "Al Bakry Koshary",
+    "كشري المنشاوي": "Al Manshawy Koshary",
+    "كشري أبو علي": "Abu Ali Koshary",
+    "كشري التحرير": "Tahrir Koshary",
+    "كشري بابا عبده": "Baba Abdo Koshary",
+    "بابجي تشيكن": "Babji Chicken",
+    "زينجر": "Zinger",
+    "بروست الزاوي بني سويف": "Al Zawy Broast Beni Suef",
+    "حلواني ديسباسيتو": "Despacito Sweets",
+    "حلواني شيراتون": "Sheraton Sweets",
+    "حلويات لاميرا": "La Mera Sweets",
+    "حلويات اللبناني": "Al Lebanese Sweets",
+    "كريب وفريب": "Crepe & Waffle",
+    "طيبة للحلويات": "Taiba Sweets",
+    "حلواني فيلوباتير": "Philopater Sweets",
+    "أبو الدهب للحلويات": "Abu El Dahab Sweets",
+    "اون بابلك (on public)": "On Public",
+    "مطعم باربيكيو (BBQ)": "Barbecue Restaurant",
+    "مطعم عمو فطاطري شرق النيل": "Uncle Fatatry East Nile",
+    "بيتزا مايوركا": "Mayorca Pizza",
+    "بيتزا رابية": "Rabia Pizza"
+  };
+
+  // ===== اللغة =====
+  let lang = "ar";
+  try { lang = localStorage.getItem("lang") || "ar"; } catch (e) {}
+  if (!STRINGS[lang]) lang = "ar";
+
+  const displayName = r => (lang === "en" && NAME_EN[r.name]) ? NAME_EN[r.name] : r.name;
+
+  // ===== الفلترة: الأنواع اللي لازم تظهر حتى لو مفيش مطاعم ليها لسه، بالترتيب ده في الأول =====
+  const EXTRA_TYPES = ["فطار", "سناكس"];
+  const types = [...new Set([...EXTRA_TYPES, ...restaurants.map(r => r.type)])];
+
+  let activeType = "__all";
+
+  const typeLabel = t => (t === "__all" ? STRINGS[lang].all : (lang === "en" ? (TYPE_EN[t] || t) : t));
+
+  function buildChips() {
+    filters.innerHTML = "";
+    ["__all", ...types].forEach(t => {
+      const chip = document.createElement("button");
+      chip.className = "chip" + (t === activeType ? " active" : "");
+      chip.textContent = typeLabel(t);
+      chip.addEventListener("click", () => {
+        activeType = t;
+        buildChips();
+        applyFilters();
+      });
+      filters.appendChild(chip);
+    });
+  }
+
+  function applyStrings() {
+    const s = STRINGS[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.title = s.title;
+    document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = s[el.dataset.i18n]);
+    document.querySelectorAll("[data-i18n-ph]").forEach(el => el.placeholder = s[el.dataset.i18nPh]);
+    document.getElementById("gear").setAttribute("aria-label", s.settings);
+    document.querySelectorAll(".lang-opt").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+    buildChips();
+  }
+
+  function setLang(l) {
+    lang = l;
+    try { localStorage.setItem("lang", l); } catch (e) {}
+    applyStrings();
+    applyFilters();
+  }
+
+  function render(items) {
+    const s = STRINGS[lang];
+    list.innerHTML = "";
+    items.forEach(r => {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const btn = document.createElement("button");
+      btn.className = "row";
+      const nameSpan = document.createElement("span");
+      nameSpan.textContent = displayName(r);
+      const right = document.createElement("span");
+      const tag = document.createElement("span");
+      tag.className = "type-tag";
+      tag.textContent = typeLabel(r.type);
+      const arrow = document.createElement("span");
+      arrow.className = "arrow";
+      arrow.textContent = "▼";
+      right.append(tag, arrow);
+      btn.append(nameSpan, right);
+      btn.addEventListener("click", () => {
+        const wasOpen = card.classList.contains("open");
+        list.querySelectorAll(".card.open").forEach(c => c.classList.remove("open"));
+        if (!wasOpen) card.classList.add("open");
+      });
+
+      const detail = document.createElement("div");
+      detail.className = "detail";
+
+      r.phones.forEach(phone => {
+        const box = document.createElement("div");
+        box.className = "phone-box";
+
+        const num = document.createElement("span");
+        num.className = "number";
+        num.textContent = phone;
+
+        const btns = document.createElement("div");
+        btns.className = "btns";
+
+        const copy = document.createElement("button");
+        copy.className = "copy";
+        copy.textContent = s.copy;
+        copy.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(phone);
+            copy.textContent = STRINGS[lang].copied;
+            setTimeout(() => copy.textContent = STRINGS[lang].copy, 1500);
+          } catch (e) {
+            copy.textContent = phone;
+          }
+        });
+
+        btns.append(copy);
+        box.append(num, btns);
+        detail.appendChild(box);
+      });
+
+      card.append(btn, detail);
+      list.appendChild(card);
+    });
+    count.textContent = s.count(items.length);
+    empty.style.display = items.length ? "none" : "block";
+  }
+
+  function applyFilters() {
+    const term = q.value.trim().toLowerCase();
+    render(restaurants.filter(r =>
+      (activeType === "__all" || r.type === activeType) &&
+      (r.name + " " + (NAME_EN[r.name] || "")).toLowerCase().includes(term)
+    ));
+  }
+
+  q.addEventListener("input", applyFilters);
+
+  // ===== نافذة الإعدادات =====
+  document.getElementById("gear").addEventListener("click", () => {
+    document.getElementById("langPanel").hidden = true;
+    settings.hidden = false;
+  });
+  document.getElementById("openLang").addEventListener("click", () => {
+    const panel = document.getElementById("langPanel");
+    panel.hidden = !panel.hidden;
+  });
+  document.getElementById("closeSettings").addEventListener("click", () => settings.hidden = true);
+  settings.addEventListener("click", e => { if (e.target === settings) settings.hidden = true; });
+  document.querySelectorAll(".lang-opt").forEach(b =>
+    b.addEventListener("click", () => setLang(b.dataset.lang))
+  );
+
+  applyStrings();
+  applyFilters();
+
+  // ===== تسجيل الـ Service Worker (عشان الموقع يتثبت كتطبيق) =====
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    });
+  }
+
+  // ===== زرار التثبيت (بيظهر على أندرويد Chrome بس) =====
+  const installBtn = document.getElementById("install");
+  let deferredPrompt = null;
+
+  window.addEventListener("beforeinstallprompt", e => {
+    e.preventDefault();
+    deferredPrompt = e;
+    installBtn.hidden = false;
+  });
+
+  installBtn.addEventListener("click", async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    installBtn.hidden = true;
+  });
+
+  window.addEventListener("appinstalled", () => {
+    installBtn.hidden = true;
+  });
+</script>
+</body>
+</html>
