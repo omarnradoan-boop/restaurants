@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>دليل المطاعم</title>
-<meta name="description" content="دليل أرقام تليفونات المطاعم: فطار، سناكس، مشاوي، كريب وشاورما، أسماك، كشري، فراخ، حلويات، برجر، وبيتزا">
+<meta name="description" content="دليل المطاعم في بني سويف: أرقام تليفونات المطاعم والكافيهات والمشاوي والكريب والأسماك والحلويات والبرجر والبيتزا.">
 <meta name="theme-color" content="#b5472e">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -27,6 +27,7 @@
     align-items: flex-start;
     justify-content: space-between;
     gap: 12px;
+    zoom: var(--z, 1);
   }
   .head-text { flex: 1; text-align: center; }
   header h1 { margin: 0; font-size: 22px; }
@@ -43,7 +44,7 @@
     flex-shrink: 0;
   }
   .gear:active { background: rgba(255,255,255,.3); }
-  .wrap { max-width: 520px; margin: 0 auto; padding: 16px; }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 16px; zoom: var(--z, 1); }
   .search {
     width: 100%;
     padding: 14px 16px;
@@ -169,7 +170,7 @@
     cursor: pointer;
     padding: 0 4px;
   }
-  .setting-label { font-size: 14px; color: #7a6f63; margin-bottom: 8px; }
+  .setting-label { font-size: 14px; color: #7a6f63; margin: 14px 0 8px; }
   .lang-opts { display: flex; gap: 8px; }
   .lang-opt {
     flex: 1;
@@ -196,9 +197,38 @@
     color: #2b2b2b;
     cursor: pointer;
     text-align: start;
+    margin-top: 10px;
   }
   .menu-item:active { background: #ece5d8; }
   .lang-panel { margin-top: 14px; padding-top: 14px; border-top: 1px solid #f0ebe3; }
+  .about-text { font-size: 15px; line-height: 1.8; color: #4a4a4a; margin: 0; }
+
+  /* ===== الوضع الليلي ===== */
+  body.dark { background: #1d1b19; color: #eae6e0; }
+  body.dark header { background: #8f3a24; }
+  body.dark .search,
+  body.dark .copy,
+  body.dark .lang-opt,
+  body.dark .chip,
+  body.dark .card,
+  body.dark .sheet { background: #2a2723; color: #eae6e0; }
+  body.dark .search,
+  body.dark .copy,
+  body.dark .lang-opt,
+  body.dark .chip { border-color: #4a443d; color: #ddd; }
+  body.dark .chip.active,
+  body.dark .lang-opt.active { background: #b5472e; border-color: #b5472e; color: #fff; }
+  body.dark .row:active { background: #332f2b; }
+  body.dark .type-tag { background: #3a352f; color: #ccc; }
+  body.dark .detail { border-top-color: #3a352f; }
+  body.dark .lang-panel { border-top-color: #3a352f; }
+  body.dark .menu-item { background: #3a352f; color: #eae6e0; border-color: #4a443d; }
+  body.dark .menu-item:active { background: #444; }
+  body.dark .about-text { color: #cfc8bd; }
+  body.dark .count,
+  body.dark .empty,
+  body.dark .setting-label { color: #a9a196; }
+  body.dark .close { color: #a9a196; }
 </style>
 </head>
 <body>
@@ -226,6 +256,7 @@
       <h2 data-i18n="settings"></h2>
       <button id="closeSettings" class="close" aria-label="Close">✕</button>
     </div>
+
     <button id="openLang" class="menu-item" data-i18n="changeLang"></button>
     <div id="langPanel" class="lang-panel" hidden>
       <div class="setting-label" data-i18n="language"></div>
@@ -233,6 +264,21 @@
         <button class="lang-opt" data-lang="ar">العربية</button>
         <button class="lang-opt" data-lang="en">English</button>
       </div>
+    </div>
+
+    <button id="toggleTheme" class="menu-item"></button>
+
+    <div class="setting-label" data-i18n="fontSize"></div>
+    <div class="lang-opts">
+      <button class="lang-opt fs-opt" data-fs="s" data-i18n="fsS"></button>
+      <button class="lang-opt fs-opt" data-fs="m" data-i18n="fsM"></button>
+      <button class="lang-opt fs-opt" data-fs="l" data-i18n="fsL"></button>
+    </div>
+
+    <button id="shareApp" class="menu-item" data-i18n="share"></button>
+    <button id="openAbout" class="menu-item" data-i18n="about"></button>
+    <div id="aboutPanel" class="lang-panel" hidden>
+      <p class="about-text" data-i18n="aboutText"></p>
     </div>
   </div>
 </div>
@@ -252,7 +298,15 @@
       copied: "تم النسخ ✓",
       settings: "الإعدادات",
       language: "اللغة",
-      changeLang: "تغيير اللغة"
+      changeLang: "تغيير اللغة",
+      darkLabel: on => "الوضع الليلي: " + (on ? "مفعّل" : "مقفول"),
+      fontSize: "حجم الخط",
+      fsS: "صغير",
+      fsM: "متوسط",
+      fsL: "كبير",
+      share: "مشاركة التطبيق",
+      about: "عن التطبيق",
+      aboutText: "دليل أرقام تليفونات المطاعم في بني سويف. اكتب اسم المطعم أو اختار النوع، واضغط عليه عشان تشوف الرقم. الأرقام ممكن تتغير مع الوقت، ولو لقيت رقم غلط أو ناقص قولنا."
     },
     en: {
       title: "Restaurant Directory",
@@ -266,7 +320,15 @@
       copied: "Copied ✓",
       settings: "Settings",
       language: "Language",
-      changeLang: "Change language"
+      changeLang: "Change language",
+      darkLabel: on => "Dark mode: " + (on ? "On" : "Off"),
+      fontSize: "Font size",
+      fsS: "Small",
+      fsM: "Medium",
+      fsL: "Large",
+      share: "Share app",
+      about: "About",
+      aboutText: "Phone directory of restaurants in Beni Suef. Search by name or pick a category, then tap a restaurant to see its number. Numbers may change over time; tell us if one is wrong or missing."
     }
   };
 
@@ -454,6 +516,22 @@
   try { lang = localStorage.getItem("lang") || "ar"; } catch (e) {}
   if (!STRINGS[lang]) lang = "ar";
 
+  // ===== الوضع الليلي وحجم الخط (بيتحفظوا على الجهاز) =====
+  let theme = "light";
+  let fontSize = "m";
+  try {
+    theme = localStorage.getItem("theme") || "light";
+    fontSize = localStorage.getItem("fs") || "m";
+  } catch (e) {}
+  const FS_ZOOM = { s: "0.9", m: "1", l: "1.15" };
+
+  function applyPrefs() {
+    document.body.classList.toggle("dark", theme === "dark");
+    document.documentElement.style.setProperty("--z", FS_ZOOM[fontSize] || "1");
+    document.querySelectorAll(".fs-opt").forEach(b => b.classList.toggle("active", b.dataset.fs === fontSize));
+    document.getElementById("toggleTheme").textContent = STRINGS[lang].darkLabel(theme === "dark");
+  }
+
   const displayName = r => (lang === "en" && NAME_EN[r.name]) ? NAME_EN[r.name] : r.name;
 
   // ===== الفلترة: الأنواع اللي لازم تظهر حتى لو مفيش مطاعم ليها لسه، بالترتيب ده في الأول =====
@@ -487,8 +565,9 @@
     document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = s[el.dataset.i18n]);
     document.querySelectorAll("[data-i18n-ph]").forEach(el => el.placeholder = s[el.dataset.i18nPh]);
     document.getElementById("gear").setAttribute("aria-label", s.settings);
-    document.querySelectorAll(".lang-opt").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+    document.querySelectorAll(".lang-opt[data-lang]").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
     buildChips();
+    applyPrefs();
   }
 
   function setLang(l) {
@@ -576,6 +655,7 @@
   // ===== نافذة الإعدادات =====
   document.getElementById("gear").addEventListener("click", () => {
     document.getElementById("langPanel").hidden = true;
+    document.getElementById("aboutPanel").hidden = true;
     settings.hidden = false;
   });
   document.getElementById("openLang").addEventListener("click", () => {
@@ -584,9 +664,46 @@
   });
   document.getElementById("closeSettings").addEventListener("click", () => settings.hidden = true);
   settings.addEventListener("click", e => { if (e.target === settings) settings.hidden = true; });
-  document.querySelectorAll(".lang-opt").forEach(b =>
+  document.querySelectorAll(".lang-opt[data-lang]").forEach(b =>
     b.addEventListener("click", () => setLang(b.dataset.lang))
   );
+
+  // الوضع الليلي
+  document.getElementById("toggleTheme").addEventListener("click", () => {
+    theme = theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("theme", theme); } catch (e) {}
+    applyPrefs();
+  });
+
+  // حجم الخط
+  document.querySelectorAll(".fs-opt").forEach(b =>
+    b.addEventListener("click", () => {
+      fontSize = b.dataset.fs;
+      try { localStorage.setItem("fs", fontSize); } catch (e) {}
+      applyPrefs();
+    })
+  );
+
+  // مشاركة التطبيق
+  document.getElementById("shareApp").addEventListener("click", async () => {
+    const shareBtn = document.getElementById("shareApp");
+    const url = location.href;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: STRINGS[lang].title, url });
+      } else {
+        await navigator.clipboard.writeText(url);
+        shareBtn.textContent = STRINGS[lang].copied;
+        setTimeout(() => shareBtn.textContent = STRINGS[lang].share, 1500);
+      }
+    } catch (e) {}
+  });
+
+  // عن التطبيق
+  document.getElementById("openAbout").addEventListener("click", () => {
+    const panel = document.getElementById("aboutPanel");
+    panel.hidden = !panel.hidden;
+  });
 
   applyStrings();
   applyFilters();
