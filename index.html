@@ -188,6 +188,7 @@
   }
   .lang-opt.active { background: #b5472e; border-color: #b5472e; color: #fff; }
   .menu-item {
+    display: block;
     width: 100%;
     padding: 14px 12px;
     background: #f5f1ea;
@@ -197,11 +198,13 @@
     color: #2b2b2b;
     cursor: pointer;
     text-align: start;
+    text-decoration: none;
     margin-top: 10px;
   }
   .menu-item:active { background: #ece5d8; }
   .lang-panel { margin-top: 14px; padding-top: 14px; border-top: 1px solid #f0ebe3; }
   .about-text { font-size: 15px; line-height: 1.8; color: #4a4a4a; margin: 0; }
+  .contact-link { margin-top: 14px; text-align: center; }
 
   /* ===== الوضع الداكن: رمادي دافئ هادي، والأحمر والبرتقالي أوضح ===== */
   body.dark { background: #4a4540; color: #f1eae0; color-scheme: dark; }
@@ -297,6 +300,10 @@
     <button id="openAbout" class="menu-item" data-i18n="about"></button>
     <div id="aboutPanel" class="lang-panel" hidden>
       <p class="about-text" data-i18n="aboutText"></p>
+      <div class="contact-link">
+        <p class="about-text" data-i18n="contactText"></p>
+        <a class="menu-item" href="https://vm.tiktok.com/ZS9mYPFD1TTM8-5hNoS/" target="_blank" rel="noopener" data-i18n="contactBtn"></a>
+      </div>
     </div>
   </div>
 </div>
@@ -324,7 +331,9 @@
       darkLabel: on => "الوضع الداكن: " + (on ? "مفعّل" : "مقفول"),
       share: "مشاركة التطبيق",
       about: "عن التطبيق",
-      aboutText: "دليل أرقام تليفونات المطاعم في بني سويف. اكتب اسم المطعم أو اختار النوع، واضغط عليه عشان تشوف الرقم. الأرقام ممكن تتغير مع الوقت، ولو لقيت رقم غلط أو ناقص قولنا."
+      aboutText: "دليل أرقام تليفونات المطاعم في بني سويف. اكتب اسم المطعم أو اختار النوع، واضغط عليه عشان تشوف الرقم. الأرقام ممكن تتغير مع الوقت.",
+      contactText: "لو لقيت رقم غلط أو ناقص، ابعتلنا على تيك توك:",
+      contactBtn: "🎵 تواصل معانا على تيك توك"
     },
     en: {
       title: "Restaurant Directory",
@@ -346,7 +355,9 @@
       darkLabel: on => "Dark mode: " + (on ? "On" : "Off"),
       share: "Share app",
       about: "About",
-      aboutText: "Phone directory of restaurants in Beni Suef. Search by name or pick a category, then tap a restaurant to see its number. Numbers may change over time; tell us if one is wrong or missing."
+      aboutText: "Phone directory of restaurants in Beni Suef. Search by name or pick a category, then tap a restaurant to see its number. Numbers may change over time.",
+      contactText: "If you find a wrong or missing number, message us on TikTok:",
+      contactBtn: "🎵 Contact us on TikTok"
     }
   };
 
