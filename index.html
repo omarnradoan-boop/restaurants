@@ -19,6 +19,10 @@
     color: #2b2b2b;
     min-height: 100vh;
   }
+  /* تكبير/تصغير الخط: بيأثر على الصفحة كلها */
+  body.fs-s #app { zoom: 0.9; }
+  body.fs-l #app { zoom: 1.15; }
+
   header {
     background: #b5472e;
     color: #fff;
@@ -27,7 +31,6 @@
     align-items: flex-start;
     justify-content: space-between;
     gap: 12px;
-    zoom: var(--z, 1);
   }
   .head-text { flex: 1; text-align: center; }
   header h1 { margin: 0; font-size: 22px; }
@@ -44,7 +47,7 @@
     flex-shrink: 0;
   }
   .gear:active { background: rgba(255,255,255,.3); }
-  .wrap { max-width: 520px; margin: 0 auto; padding: 16px; zoom: var(--z, 1); }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 16px; }
   .search {
     width: 100%;
     padding: 14px 16px;
@@ -143,16 +146,17 @@
     inset: 0;
     background: rgba(0,0,0,.45);
     display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
+    justify-content: flex-start;
+    align-items: stretch;
+    padding: 0;
     z-index: 20;
   }
   .sheet {
     background: #fff;
-    border-radius: 16px;
-    width: min(92vw, 360px);
+    width: min(80vw, 300px);
+    height: 100%;
     padding: 20px;
+    overflow-y: auto;
     box-shadow: 0 10px 30px rgba(0,0,0,.2);
   }
   .sheet-head {
@@ -183,10 +187,6 @@
     color: #555;
   }
   .lang-opt.active { background: #b5472e; border-color: #b5472e; color: #fff; }
-
-  /* ===== الدرج الجانبي للإعدادات ===== */
-  .overlay { justify-content: flex-start; align-items: stretch; padding: 0; }
-  .sheet { width: min(80vw, 300px); height: 100%; border-radius: 0; overflow-y: auto; }
   .menu-item {
     width: 100%;
     padding: 14px 12px;
@@ -203,51 +203,70 @@
   .lang-panel { margin-top: 14px; padding-top: 14px; border-top: 1px solid #f0ebe3; }
   .about-text { font-size: 15px; line-height: 1.8; color: #4a4a4a; margin: 0; }
 
-  /* ===== الوضع الليلي ===== */
-  body.dark { background: #1d1b19; color: #eae6e0; }
-  body.dark header { background: #8f3a24; }
-  body.dark .search,
-  body.dark .copy,
-  body.dark .lang-opt,
-  body.dark .chip,
-  body.dark .card,
-  body.dark .sheet { background: #2a2723; color: #eae6e0; }
-  body.dark .search,
-  body.dark .copy,
-  body.dark .lang-opt,
-  body.dark .chip { border-color: #4a443d; color: #ddd; }
-  body.dark .chip.active,
-  body.dark .lang-opt.active { background: #b5472e; border-color: #b5472e; color: #fff; }
-  body.dark .row:active { background: #332f2b; }
-  body.dark .type-tag { background: #3a352f; color: #ccc; }
-  body.dark .detail { border-top-color: #3a352f; }
-  body.dark .lang-panel { border-top-color: #3a352f; }
-  body.dark .menu-item { background: #3a352f; color: #eae6e0; border-color: #4a443d; }
-  body.dark .menu-item:active { background: #444; }
-  body.dark .about-text { color: #cfc8bd; }
+  /* ===== الوضع الداكن: رمادي دافئ هادي (مش أسود) ===== */
+  body.dark { background: #4a4540; color: #f1eae0; color-scheme: dark; }
+  body.dark header { background: #8c4d3a; }
+  body.dark .search {
+    background: #5a544d;
+    border-color: #6b645c;
+    color: #f1eae0;
+  }
+  body.dark .search::placeholder { color: #bdb3a6; }
+  body.dark .search:focus { border-color: #c9775f; box-shadow: 0 0 0 3px rgba(201,119,95,.2); }
+  body.dark .install { background: #3d7556; }
+  body.dark .chip {
+    background: #5a544d;
+    border-color: #6b645c;
+    color: #ddd4c8;
+  }
+  body.dark .chip.active { background: #a95f48; border-color: #a95f48; color: #fff; }
   body.dark .count,
   body.dark .empty,
-  body.dark .setting-label { color: #a9a196; }
-  body.dark .close { color: #a9a196; }
+  body.dark .setting-label,
+  body.dark .close { color: #c4baac; }
+  body.dark .card { background: #5a544d; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+  body.dark .row:active { background: #645d55; }
+  body.dark .type-tag { background: #6b645c; color: #e0d8cc; }
+  body.dark .arrow { color: #e3a08c; }
+  body.dark .detail { border-top-color: #6b645c; }
+  body.dark .number { color: #f7f1e8; }
+  body.dark .copy,
+  body.dark .lang-opt {
+    background: #5a544d;
+    border-color: #6b645c;
+    color: #ddd4c8;
+  }
+  body.dark .lang-opt.active { background: #a95f48; border-color: #a95f48; color: #fff; }
+  body.dark .sheet { background: #5a544d; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+  body.dark .menu-item {
+    background: #645d55;
+    border-color: #6b645c;
+    color: #f1eae0;
+  }
+  body.dark .menu-item:active { background: #6e665d; }
+  body.dark .lang-panel { border-top-color: #6b645c; }
+  body.dark .about-text { color: #e0d8cc; }
 </style>
 </head>
 <body>
-<header>
-  <button id="gear" class="gear" aria-label="Settings">⚙️</button>
-  <div class="head-text">
-    <h1 data-i18n="title"></h1>
-    <p data-i18n="subtitle"></p>
-  </div>
-  <span style="width:40px"></span>
-</header>
+<div id="app">
+  <header>
+    <button id="gear" class="gear" aria-label="Settings">⚙️</button>
+    <div class="head-text">
+      <h1 data-i18n="title"></h1>
+      <p data-i18n="subtitle"></p>
+    </div>
+    <span style="width:40px"></span>
+  </header>
 
-<div class="wrap">
-  <input id="q" class="search" type="search" data-i18n-ph="searchPh" autocomplete="off">
-  <button id="install" class="install" data-i18n="install" hidden></button>
-  <div class="filters" id="filters"></div>
-  <div class="count" id="count"></div>
-  <div id="list"></div>
-  <div class="empty" id="empty" data-i18n="empty"></div>
+  <div class="wrap">
+    <input id="q" class="search" type="search" data-i18n-ph="searchPh" autocomplete="off">
+    <button id="install" class="install" data-i18n="install" hidden></button>
+    <div class="filters" id="filters"></div>
+    <div class="count" id="count"></div>
+    <div id="list"></div>
+    <div class="empty" id="empty" data-i18n="empty"></div>
+  </div>
 </div>
 
 <div id="settings" class="overlay" dir="rtl" hidden>
@@ -266,8 +285,6 @@
       </div>
     </div>
 
-    <button id="toggleTheme" class="menu-item"></button>
-
     <div class="setting-label" data-i18n="fontSize"></div>
     <div class="lang-opts">
       <button class="lang-opt fs-opt" data-fs="s" data-i18n="fsS"></button>
@@ -275,6 +292,7 @@
       <button class="lang-opt fs-opt" data-fs="l" data-i18n="fsL"></button>
     </div>
 
+    <button id="toggleTheme" class="menu-item"></button>
     <button id="shareApp" class="menu-item" data-i18n="share"></button>
     <button id="openAbout" class="menu-item" data-i18n="about"></button>
     <div id="aboutPanel" class="lang-panel" hidden>
@@ -299,11 +317,11 @@
       settings: "الإعدادات",
       language: "اللغة",
       changeLang: "تغيير اللغة",
-      darkLabel: on => "الوضع الليلي: " + (on ? "مفعّل" : "مقفول"),
       fontSize: "حجم الخط",
       fsS: "صغير",
       fsM: "متوسط",
       fsL: "كبير",
+      darkLabel: on => "الوضع الداكن: " + (on ? "مفعّل" : "مقفول"),
       share: "مشاركة التطبيق",
       about: "عن التطبيق",
       aboutText: "دليل أرقام تليفونات المطاعم في بني سويف. اكتب اسم المطعم أو اختار النوع، واضغط عليه عشان تشوف الرقم. الأرقام ممكن تتغير مع الوقت، ولو لقيت رقم غلط أو ناقص قولنا."
@@ -321,11 +339,11 @@
       settings: "Settings",
       language: "Language",
       changeLang: "Change language",
-      darkLabel: on => "Dark mode: " + (on ? "On" : "Off"),
       fontSize: "Font size",
       fsS: "Small",
       fsM: "Medium",
       fsL: "Large",
+      darkLabel: on => "Dark mode: " + (on ? "On" : "Off"),
       share: "Share app",
       about: "About",
       aboutText: "Phone directory of restaurants in Beni Suef. Search by name or pick a category, then tap a restaurant to see its number. Numbers may change over time; tell us if one is wrong or missing."
@@ -516,18 +534,19 @@
   try { lang = localStorage.getItem("lang") || "ar"; } catch (e) {}
   if (!STRINGS[lang]) lang = "ar";
 
-  // ===== الوضع الليلي وحجم الخط (بيتحفظوا على الجهاز) =====
+  // ===== الوضع الداكن وحجم الخط (بيتحفظوا على الجهاز) =====
   let theme = "light";
   let fontSize = "m";
   try {
     theme = localStorage.getItem("theme") || "light";
     fontSize = localStorage.getItem("fs") || "m";
   } catch (e) {}
-  const FS_ZOOM = { s: "0.9", m: "1", l: "1.15" };
+  if (!["s", "m", "l"].includes(fontSize)) fontSize = "m";
 
   function applyPrefs() {
     document.body.classList.toggle("dark", theme === "dark");
-    document.documentElement.style.setProperty("--z", FS_ZOOM[fontSize] || "1");
+    document.body.classList.remove("fs-s", "fs-m", "fs-l");
+    document.body.classList.add("fs-" + fontSize);
     document.querySelectorAll(".fs-opt").forEach(b => b.classList.toggle("active", b.dataset.fs === fontSize));
     document.getElementById("toggleTheme").textContent = STRINGS[lang].darkLabel(theme === "dark");
   }
@@ -668,13 +687,6 @@
     b.addEventListener("click", () => setLang(b.dataset.lang))
   );
 
-  // الوضع الليلي
-  document.getElementById("toggleTheme").addEventListener("click", () => {
-    theme = theme === "dark" ? "light" : "dark";
-    try { localStorage.setItem("theme", theme); } catch (e) {}
-    applyPrefs();
-  });
-
   // حجم الخط
   document.querySelectorAll(".fs-opt").forEach(b =>
     b.addEventListener("click", () => {
@@ -683,6 +695,13 @@
       applyPrefs();
     })
   );
+
+  // الوضع الداكن
+  document.getElementById("toggleTheme").addEventListener("click", () => {
+    theme = theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("theme", theme); } catch (e) {}
+    applyPrefs();
+  });
 
   // مشاركة التطبيق
   document.getElementById("shareApp").addEventListener("click", async () => {
